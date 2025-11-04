@@ -18,6 +18,15 @@ struct ContentView: View {
                 .bold()
                 .padding()
             Text("Tap the gray box to change the letter")
+            CustomeLetterBox(color: .gray , text: letter)
+                .onTapGesture {
+                    let position = alphatbet.index(alphatbet.startIndex, offsetBy: counter)
+                    letter = String(alphatbet[position])
+                    counter += 1
+                    if counter == alphatbet.count {
+                        counter = 0
+                    }
+                }
         }
     }
 }
@@ -26,7 +35,7 @@ struct ContentView: View {
     ContentView()
 }
 
-struct CustomeLetterBoxn : View {
+struct CustomeLetterBox : View {
     let color : Color
     let text : String
     var body : some View {
